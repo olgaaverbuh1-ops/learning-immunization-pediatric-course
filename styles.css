@@ -1901,6 +1901,35 @@ table.clinical-table tr:nth-child(even) td {
   text-decoration: underline;
 }
 
+.header-a11y-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--brand-primary);
+  color: #ffffff;
+  border: 1.5px solid var(--brand-primary);
+  border-radius: var(--radius-pill);
+  padding: 6px 13px 6px 11px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, transform 0.16s ease;
+}
+
+.header-a11y-btn:hover {
+  background: var(--brand-primary-hover);
+  transform: translateY(-1px);
+}
+
+.header-a11y-btn:focus-visible {
+  outline: 3px solid #f7c948;
+  outline-offset: 2px;
+}
+
+body.a11y-contrast-dark .header-a11y-btn {
+  color: #0b0e11;
+}
+
 /* Floating Universal Accessibility Button */
 .a11y-fab {
   position: fixed;

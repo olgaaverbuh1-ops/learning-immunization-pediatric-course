@@ -245,11 +245,13 @@
     const panel = document.getElementById('a11y-panel');
     const backdrop = document.getElementById('a11y-backdrop');
     const fab = document.getElementById('a11y-fab');
+    const headerBtn = document.getElementById('header-a11y-btn');
     if (!panel || !backdrop || !fab) return;
 
     panel.hidden = !open;
     backdrop.hidden = !open;
     fab.setAttribute('aria-expanded', String(open));
+    if (headerBtn) headerBtn.setAttribute('aria-expanded', String(open));
 
     if (open) {
       document.getElementById('a11y-close-btn').focus();
@@ -294,6 +296,8 @@
 
   function wireWidgetEvents() {
     document.getElementById('a11y-fab').addEventListener('click', () => setPanelOpen(!panelOpen));
+    const headerBtn = document.getElementById('header-a11y-btn');
+    if (headerBtn) headerBtn.addEventListener('click', () => setPanelOpen(!panelOpen));
     document.getElementById('a11y-close-btn').addEventListener('click', () => setPanelOpen(false));
     document.getElementById('a11y-backdrop').addEventListener('click', () => setPanelOpen(false));
 
