@@ -1387,6 +1387,335 @@ table.clinical-table tr:nth-child(even) td {
   color: #ffffff;
 }
 
+/* ==========================================================================
+   Clinical Escape Room
+   ========================================================================== */
+
+.escape-intro-card,
+.escape-room-stage,
+.escape-victory-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+}
+
+.escape-intro-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.escape-hud-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: var(--text-primary);
+  color: #ffffff;
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  margin-bottom: 16px;
+}
+
+.escape-hud-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.escape-timer-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--radius-sm);
+  padding: 6px 14px;
+}
+
+.escape-timer-box span {
+  font-size: 0.78rem;
+  opacity: 0.85;
+}
+
+.escape-timer-box strong {
+  font-family: var(--font-mono);
+  font-size: 1.22rem;
+  letter-spacing: 0.04em;
+  color: #7ee3d2;
+}
+
+.escape-timer-box strong.urgent {
+  color: #ff9c84;
+}
+
+.escape-stat-pill {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.escape-stat-pill strong {
+  color: #ffffff;
+}
+
+.escape-locks-track {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.lock-node {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  color: var(--text-muted);
+  transition: all 0.16s ease;
+}
+
+.lock-node.current {
+  border-color: var(--brand-primary);
+  background: var(--brand-primary-soft);
+  color: var(--brand-primary);
+  font-weight: 700;
+}
+
+.lock-node.unlocked {
+  border-color: var(--status-safe);
+  background: var(--status-safe-soft);
+  color: var(--status-safe);
+  font-weight: 700;
+}
+
+.lock-node:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.lock-icon {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.lock-label {
+  font-size: 0.82rem;
+}
+
+.clue-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.clue-card {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.clue-card p {
+  font-size: 0.87rem;
+  color: var(--text-primary);
+}
+
+.digit-box {
+  width: 100%;
+  height: 52px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--brand-primary);
+  background: var(--bg-surface);
+  border: 2px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+
+.digit-box:focus {
+  outline: none;
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 3px var(--brand-primary-soft);
+}
+
+.switch-board {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.switch-row {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 13px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.switch-text {
+  flex: 1;
+  min-width: 240px;
+  font-size: 0.92rem;
+}
+
+.switch-btns {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.sw-btn {
+  padding: 8px 13px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-surface);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.sw-btn.allow.active {
+  background: var(--status-safe);
+  border-color: var(--status-safe);
+  color: #ffffff;
+}
+
+.sw-btn.block.active {
+  background: var(--status-danger);
+  border-color: var(--status-danger);
+  color: #ffffff;
+}
+
+.escape-actions-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.certificate-box {
+  background: linear-gradient(180deg, #ffffff 0%, #f5fafb 100%);
+  border: 2px solid var(--brand-primary);
+  border-radius: var(--radius-md);
+  padding: 28px 24px;
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 22px;
+}
+
+.cert-eyebrow {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--brand-primary);
+  margin-bottom: 6px;
+}
+
+.cert-title {
+  font-size: 1.45rem;
+  margin-bottom: 14px;
+}
+
+.cert-name {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: var(--brand-primary);
+  padding: 6px 0 12px;
+  border-bottom: 2px dashed var(--brand-primary-border);
+  margin-bottom: 12px;
+}
+
+.cert-medal {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--status-warn-soft);
+  color: var(--status-warn);
+  font-weight: 700;
+  font-size: 0.92rem;
+  margin-bottom: 16px;
+}
+
+.cert-stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.cert-stats-row span {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.cert-stats-row strong {
+  font-size: 0.96rem;
+  color: var(--text-primary);
+}
+
+.cert-controls {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+@media (max-width: 900px) {
+  .escape-intro-grid {
+    grid-template-columns: 1fr;
+  }
+  .clue-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .clue-cards-grid,
+  .cert-stats-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .escape-locks-track {
+    gap: 6px;
+  }
+  .lock-label {
+    font-size: 0.72rem;
+  }
+}
+
+@media print {
+  .site-header, .site-footer, .cert-controls, .escape-hud-bar, .escape-locks-track {
+    display: none !important;
+  }
+  .certificate-box {
+    border: 2px solid #0d6473;
+    box-shadow: none;
+  }
+}
+
 .feedback-cta-card {
   margin-top: 28px;
   background: var(--bg-surface);

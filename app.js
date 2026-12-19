@@ -16,6 +16,7 @@
   ];
 
   const GAMES_META = [
+    { id: 'escape', badge: '🔑 חדר בריחה', title: 'חדר בריחה: משמרת החירום', desc: '5 מנעולים קליניים תחת טיימר של 15 דקות, רמזים ותעודת סיום אישית להדפסה!', img: 'assets/images/hero-clinic.jpg', imgAlt: 'חדר בריחה קליני במרפאת טיפת חלב', isEscape: true },
     { id: 'clinic', badge: 'משחק 1', title: 'מרפאת טיפת חלב', desc: 'התאימו חיסוני שגרה לפי גיל, שנתון לידה (2024/2025), עונת RSV ואתר ההזרקה.', img: 'assets/images/hero-clinic.jpg', imgAlt: 'מרפאת טיפת חלב' },
     { id: 'triage', badge: 'משחק 2', title: 'טריאז׳ קליני', desc: '12 מקרים אמיתיים: מחסנים, דוחים, מתייעצים או חוזרים על מנה (כולל Bexsero SC).', img: 'assets/images/injection-sites.jpg', imgAlt: 'אתרי הזרקה בילדים' },
     { id: 'anaphylaxis', badge: 'משחק 3', title: 'קוד אנפילקסיס!', desc: 'אבחנה מבדלת לפי מוניטור מדדים + סימולציית החייאה ואדרנלין צעד-אחר-צעד.', img: 'assets/images/anaphylaxis-kit.svg', imgAlt: 'ערכת חירום לאנפילקסיס' },
@@ -29,7 +30,8 @@
     { id: 'clinic_pro', code: 'ט״ח', title: 'אלוף/ת טיפת חלב', desc: 'השלמתם את משחק מרפאת טיפת חלב' },
     { id: 'triage_pro', code: 'ט״ק', title: 'קלינאי/ת חד/ה', desc: 'עניתם נכון על 8+ מקרי טריאז׳' },
     { id: 'code_hero', code: 'IM', title: 'גיבור/ת קוד אנפילקסיס', desc: 'סיימתם בהצלחה את סימולציית האנפילקסיס' },
-    { id: 'fridge_pro', code: '2-8°', title: 'שומר/ת שרשרת הקור', desc: 'זיהיתם נכון את ליקויי מקרר החיסונים' }
+    { id: 'fridge_pro', code: '2-8°', title: 'שומר/ת שרשרת הקור', desc: 'זיהיתם נכון את ליקויי מקרר החיסונים' },
+    { id: 'escape_master', code: 'ח״ב', title: 'פורץ/ת חדר הבריחה', desc: 'פתחתם את כל 5 המנעולים וברחתם מטיפת חלב' }
   ];
 
   // State
@@ -91,6 +93,16 @@
     }
   }
 
+  window.onEscapeRoomScore = function (isCorrect, points) {
+    addScore(isCorrect, points);
+  };
+
+  window.onEscapeRoomComplete = function () {
+    progress.xp += 100;
+    unlockBadge('escape_master');
+    saveProgress();
+  };
+
   function toggleModuleDone(modId) {
     const idx = progress.completedModules.indexOf(modId);
     if (idx >= 0) {
@@ -150,6 +162,7 @@
     if (viewName === 'home') renderHome();
     if (viewName === 'study') { renderStudySidebar(); renderStudyModule(); }
     if (viewName === 'games') { renderGamesSelector(); renderActiveGame(); }
+    if (viewName === 'escape' && typeof window.renderEscapeRoom === 'function') window.renderEscapeRoom();
     if (viewName === 'tools') renderToolsView();
   }
 
@@ -166,13 +179,13 @@
             <img src="${g.img}" alt="${g.imgAlt}" loading="lazy" />
           </div>
           <div class="card-meta">
-            <span class="badge badge-teal">${g.badge}</span>
+            <span class="badge ${g.isEscape ? 'badge-danger' : 'badge-teal'}">${g.badge}</span>
           </div>
           <h3>${g.title}</h3>
           <p>${g.desc}</p>
         </div>
         <div class="card-footer-line">
-          <span>התחל משחק</span>
+          <span>${g.isEscape ? 'כניסה לחדר הבריחה' : 'התחל משחק'}</span>
           <span>←</span>
         </div>
       </div>
@@ -214,6 +227,10 @@
 
     gamesGrid.querySelectorAll('[data-open-game]').forEach(el => {
       el.addEventListener('click', () => {
+        if (el.dataset.openGame === 'escape') {
+          switchView('escape');
+          return;
+        }
         currentGame = el.dataset.openGame;
         switchView('games');
       });
@@ -1057,7 +1074,7 @@
   // ==========================================================================
   function renderGamesSelector() {
     const sel = document.getElementById('games-selector');
-    sel.innerHTML = GAMES_META.map(g => `
+    sel.innerHTML = GAMES_META.filter(g => !g.isEscape).map(g => `
       <button class="game-tile ${currentGame === g.id ? 'active' : ''}" data-pick-game="${g.id}">
         <div>
           <span class="badge ${currentGame === g.id ? 'badge-teal' : 'badge-neutral'}" style="margin-bottom:6px;">${g.badge}</span>

@@ -30,10 +30,11 @@
 
       <nav class="primary-nav" aria-label="ניווט ראשי">
         <button id="nav-home" class="nav-btn active" data-view="home">ראשי</button>
-        <button id="nav-study" class="nav-btn" data-view="study">מרכז הלימוד (6 יחידות)</button>
-        <button id="nav-games" class="nav-btn" data-view="games">מתחם המשחקים (5)</button>
+        <button id="nav-study" class="nav-btn" data-view="study">מרכז הלימוד (6)</button>
+        <button id="nav-games" class="nav-btn" data-view="games">משחקים (5)</button>
+        <button id="nav-escape" class="nav-btn" data-view="escape">🔑 חדר בריחה</button>
         <button id="nav-tools" class="nav-btn" data-view="tools">כלים קליניים</button>
-        <button id="nav-feedback" class="nav-btn" data-view="feedback">משוב על האתר</button>
+        <button id="nav-feedback" class="nav-btn" data-view="feedback">משוב</button>
       </nav>
 
       <div class="student-hud" aria-label="התקדמות סטודנט">
@@ -57,12 +58,12 @@
           <span class="hero-eyebrow">האגף לאפידמיולוגיה, משרד הבריאות • עדכון לוח ספטמבר 2026</span>
           <h1 id="home-title">למידה פעילה ותרגול קליני של תדריך החיסונים בילדים</h1>
           <p class="hero-desc">
-            סביבת למידה מותאמת לסטודנטים לסיעוד: כל פרקי תדריך החיסונים המצורפים לקורס — כולל לוח ספטמבר 2026, חיסון RSV סביל, פיצול שנתוני 2024/2025, עדכון Bexsero (ינואר 2025), השלמות, מצבים מיוחדים וניהול אנפילקסיס — משולבים ב-5 משחקי סימולציה ובמחשבונים קליניים.
+            סביבת למידה מותאמת לסטודנטים לסיעוד: כל פרקי תדריך החיסונים המצורפים לקורס — כולל לוח ספטמבר 2026, חיסון RSV סביל, פיצול שנתוני 2024/2025, עדכון Bexsero (ינואר 2025), השלמות, מצבים מיוחדים וניהול אנפילקסיס — משולבים ב-5 משחקי סימולציה, חדר בריחה קליני ומחשבונים קליניים.
           </p>
           <div class="hero-actions">
-            <button id="hero-start-games" class="btn btn-primary" data-jump-view="games">כניסה למתחם המשחקים</button>
-            <button id="hero-start-study" class="btn btn-secondary" data-jump-view="study">לימוד לפי 6 יחידות התדריך</button>
-            <button id="hero-open-tools" class="btn btn-secondary" data-jump-view="tools">מחשבונים קליניים</button>
+            <button id="hero-start-escape" class="btn btn-warm" data-jump-view="escape">🔑 כניסה לחדר הבריחה הקליני</button>
+            <button id="hero-start-games" class="btn btn-primary" data-jump-view="games">מתחם המשחקים (5)</button>
+            <button id="hero-start-study" class="btn btn-secondary" data-jump-view="study">6 יחידות התדריך</button>
           </div>
         </div>
 
@@ -100,7 +101,7 @@
 
       <div class="section-head">
         <div>
-          <h2>5 משחקי סימולציה ותרגול קליני</h2>
+          <h2>5 משחקי סימולציה ותרגול קליני + חדר בריחה</h2>
           <p>תרגול קבלת החלטות סיעודיות מבוססות-ראיות עם משוב מיידי והפניה מדויקת לתדריך</p>
         </div>
       </div>
@@ -117,7 +118,7 @@
       <div class="section-head">
         <div>
           <h2>אותות הצטיינות קלינית</h2>
-          <p>צברו אותות על ידי השלמת יחידות הלימוד ופתרון תרחישים במשחקים</p>
+          <p>צברו אותות על ידי השלמת יחידות הלימוד, חדר הבריחה ופתרון תרחישים במשחקים</p>
         </div>
         <button id="reset-progress-btn" class="btn btn-secondary btn-sm">איפוס התקדמות</button>
       </div>
@@ -158,7 +159,12 @@
       <div id="game-stage" class="game-stage"></div>
     </section>
 
-    <!-- ==================== VIEW 4: CLINICAL TOOLS ==================== -->
+    <!-- ==================== VIEW 4: CLINICAL ESCAPE ROOM ==================== -->
+    <section id="view-escape" class="app-view" aria-label="חדר בריחה קליני">
+      <div id="escape-room-root"></div>
+    </section>
+
+    <!-- ==================== VIEW 5: CLINICAL TOOLS ==================== -->
     <section id="view-tools" class="app-view" aria-label="כלים ומחשבונים קליניים">
       <div class="section-head">
         <div>
@@ -169,7 +175,7 @@
       <div id="tools-container" class="card-grid-2"></div>
     </section>
 
-    <!-- ==================== VIEW 5: OPTIONAL FEEDBACK ==================== -->
+    <!-- ==================== VIEW 6: OPTIONAL FEEDBACK ==================== -->
     <section id="view-feedback" class="app-view" aria-label="משוב על אתר הלמידה">
       <div class="section-head">
         <div>
@@ -211,6 +217,7 @@
   </footer>
 
   <script src="data.js"></script>
+  <script src="escape-room.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
