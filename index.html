@@ -33,6 +33,7 @@
         <button id="nav-study" class="nav-btn" data-view="study">מרכז הלימוד (6 יחידות)</button>
         <button id="nav-games" class="nav-btn" data-view="games">מתחם המשחקים (5)</button>
         <button id="nav-tools" class="nav-btn" data-view="tools">כלים קליניים</button>
+        <button id="nav-feedback" class="nav-btn" data-view="feedback">משוב על האתר</button>
       </nav>
 
       <div class="student-hud" aria-label="התקדמות סטודנט">
@@ -121,6 +122,17 @@
         <button id="reset-progress-btn" class="btn btn-secondary btn-sm">איפוס התקדמות</button>
       </div>
       <div id="badges-container" class="badges-grid"></div>
+
+      <aside class="feedback-cta-card" aria-label="משוב על האתר">
+        <div>
+          <h3>רוצים לעזור לנו לשפר את אתר הלמידה?</h3>
+          <p>נשמח לשמוע את דעתכם על חוויית השימוש, בהירות התכנים והמשחקים (המענה קצר ואופציונלי לחלוטין).</p>
+        </div>
+        <div class="feedback-cta-actions">
+          <button id="home-open-feedback" class="btn btn-primary btn-sm" data-jump-view="feedback">מילוי משוב באתר</button>
+          <a class="btn btn-secondary btn-sm" href="https://docs.google.com/forms/d/1ZQqxcK2ZXoD05wSyxQZc-hRQvyyn8U5K1ECDhTd3vUg/viewform" target="_blank" rel="noopener noreferrer">פתיחת הטופס בחלון חדש ↗</a>
+        </div>
+      </aside>
     </section>
 
     <!-- ==================== VIEW 2: STUDY HUB ==================== -->
@@ -156,6 +168,34 @@
       </div>
       <div id="tools-container" class="card-grid-2"></div>
     </section>
+
+    <!-- ==================== VIEW 5: OPTIONAL FEEDBACK ==================== -->
+    <section id="view-feedback" class="app-view" aria-label="משוב על אתר הלמידה">
+      <div class="section-head">
+        <div>
+          <h2>משוב על אתר הלמידה (אופציונלי)</h2>
+          <p>מוזמנים לשתף אותנו בחוויית הלמידה ובנושאים שתרצו שנוסיף לקורס — המילוי אורך כדקה ואינו חובה.</p>
+        </div>
+      </div>
+
+      <div class="feedback-frame-card">
+        <div class="feedback-frame-toolbar">
+          <span style="font-size:0.9rem; color:var(--text-secondary);">
+            ניתן למלא את הטופס ישירות כאן, או לפתוח אותו בכרטיסייה נפרדת ב-Google Forms:
+          </span>
+          <a id="feedback-external-link" class="btn btn-primary btn-sm" href="https://docs.google.com/forms/d/1ZQqxcK2ZXoD05wSyxQZc-hRQvyyn8U5K1ECDhTd3vUg/viewform" target="_blank" rel="noopener noreferrer">
+            פתיחת טופס המשוב בחלון חדש ↗
+          </a>
+        </div>
+        <iframe
+          id="feedback-google-form"
+          class="feedback-iframe"
+          src="https://docs.google.com/forms/d/1ZQqxcK2ZXoD05wSyxQZc-hRQvyyn8U5K1ECDhTd3vUg/viewform?embedded=true"
+          title="טופס משוב על אתר הלמידה"
+          loading="lazy"
+        >טוען טופס משוב...</iframe>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -163,8 +203,9 @@
       <div>
         <strong>לומדים חיסונים בסיעוד</strong> • חומר לימודי לסטודנטים לסיעוד (אין לראות באתר תחליף לשיקול דעת רפואי או לעדכון שוטף באתר משרד הבריאות).
       </div>
-      <div>
-        מבוסס על תדריך החיסונים של האגף לאפידמיולוגיה, משרד הבריאות (לוח ספטמבר 2026, עדכון ינואר 2025).
+      <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+        <a href="https://docs.google.com/forms/d/1ZQqxcK2ZXoD05wSyxQZc-hRQvyyn8U5K1ECDhTd3vUg/viewform" target="_blank" rel="noopener noreferrer" style="font-weight:600;">משוב על האתר (אופציונלי) ↗</a>
+        <span>• מבוסס על תדריך החיסונים, משרד הבריאות (לוח ספטמבר 2026).</span>
       </div>
     </div>
   </footer>

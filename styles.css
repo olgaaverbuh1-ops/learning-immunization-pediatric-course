@@ -1387,6 +1387,63 @@ table.clinical-table tr:nth-child(even) td {
   color: #ffffff;
 }
 
+.feedback-cta-card {
+  margin-top: 28px;
+  background: var(--bg-surface);
+  border: 1px solid var(--brand-primary-border);
+  border-radius: var(--radius-md);
+  padding: 22px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow-xs);
+}
+
+.feedback-cta-card h3 {
+  font-size: 1.08rem;
+  margin-bottom: 4px;
+}
+
+.feedback-cta-card p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.feedback-cta-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.feedback-frame-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.feedback-frame-toolbar {
+  padding: 16px 22px;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.feedback-iframe {
+  width: 100%;
+  min-height: 760px;
+  border: none;
+  display: block;
+  background: #ffffff;
+}
+
 /* Footer */
 .site-footer {
   border-top: 1px solid var(--border-subtle);
