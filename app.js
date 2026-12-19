@@ -16,11 +16,11 @@
   ];
 
   const GAMES_META = [
-    { id: 'clinic', badge: 'משחק 1', title: 'מרפאת טיפת חלב', desc: 'התאימו חיסוני שגרה לפי גיל, שנתון לידה (2024/2025), עונת RSV ואתר ההזרקה.' },
-    { id: 'triage', badge: 'משחק 2', title: 'טריאז׳ קליני', desc: '12 מקרים אמיתיים: מחסנים, דוחים, מתייעצים או חוזרים על מנה (כולל Bexsero SC).' },
-    { id: 'anaphylaxis', badge: 'משחק 3', title: 'קוד אנפילקסיס!', desc: 'אבחנה מבדלת לפי מוניטור מדדים + סימולציית החייאה ואדרנלין צעד-אחר-צעד.' },
-    { id: 'timing', badge: 'משחק 4', title: 'פאזל התזמון וה-IG', desc: 'תקופת החסד, מרווחי 4 שבועות, השלמות וזמני המתנה ממוצרי דם ואימונוגלובולינים.' },
-    { id: 'sort', badge: 'משחק 5', title: 'מיון תרכיבים ומקרר', desc: 'סיווג מהיר של סוגי חיסונים + ביקורת שרשרת קור ומציאת 5 ליקויים במרפאה.' }
+    { id: 'clinic', badge: 'משחק 1', title: 'מרפאת טיפת חלב', desc: 'התאימו חיסוני שגרה לפי גיל, שנתון לידה (2024/2025), עונת RSV ואתר ההזרקה.', img: 'assets/images/hero-clinic.jpg', imgAlt: 'מרפאת טיפת חלב' },
+    { id: 'triage', badge: 'משחק 2', title: 'טריאז׳ קליני', desc: '12 מקרים אמיתיים: מחסנים, דוחים, מתייעצים או חוזרים על מנה (כולל Bexsero SC).', img: 'assets/images/injection-sites.jpg', imgAlt: 'אתרי הזרקה בילדים' },
+    { id: 'anaphylaxis', badge: 'משחק 3', title: 'קוד אנפילקסיס!', desc: 'אבחנה מבדלת לפי מוניטור מדדים + סימולציית החייאה ואדרנלין צעד-אחר-צעד.', img: 'assets/images/anaphylaxis-kit.svg', imgAlt: 'ערכת חירום לאנפילקסיס' },
+    { id: 'timing', badge: 'משחק 4', title: 'פאזל התזמון וה-IG', desc: 'תקופת החסד, מרווחי 4 שבועות, השלמות וזמני המתנה ממוצרי דם ואימונוגלובולינים.', img: 'assets/images/rsv-seasons.jpg', imgAlt: 'הגנה חיסונית עונתית לתינוקות' },
+    { id: 'sort', badge: 'משחק 5', title: 'מיון תרכיבים ומקרר', desc: 'סיווג מהיר של סוגי חיסונים + ביקורת שרשרת קור ומציאת 5 ליקויים במרפאה.', img: 'assets/images/cold-chain-fridge.jpg', imgAlt: 'מקרר שרשרת הקור לחיסונים' }
   ];
 
   const BADGES_META = [
@@ -162,6 +162,9 @@
     gamesGrid.innerHTML = GAMES_META.map(g => `
       <div class="surface-card interactive" data-open-game="${g.id}" role="button" tabindex="0">
         <div>
+          <div class="card-thumb-wrap">
+            <img src="${g.img}" alt="${g.imgAlt}" loading="lazy" />
+          </div>
           <div class="card-meta">
             <span class="badge badge-teal">${g.badge}</span>
           </div>
@@ -349,6 +352,12 @@
 
       <div class="topic-block">
         <h3>נספח 1: תרשים מתן חיסון RSV סביל לתינוקות ולקבוצות סיכון</h3>
+        <figure class="clinical-figure">
+          <img src="assets/images/rsv-seasons.jpg" alt="הגנה חיסונית סבילה לתינוק מול עונות הסתיו-חורף והאביב-קיץ" loading="lazy" />
+          <figcaption>
+            <strong>הגנה עונתית מפני RSV (נספח 1, ספטמבר 2026):</strong> עונת התחלואה הטיפוסית היא <strong>נובמבר–מרץ</strong>, וחודשי מתן החיסון בטיפת חלב הם <strong>ספטמבר עד 31 במרץ</strong>.
+          </figcaption>
+        </figure>
         <div class="card-grid-2">
           <div class="callout callout-info" style="margin:0;">
             <strong>ילידי ספטמבר עד מרץ (כולל)</strong>
@@ -414,6 +423,31 @@
       <div class="topic-block">
         <h3>2. שרשרת הקור, הכנה ואופן ההזרקה (כללי 2–4)</h3>
         <div class="card-grid-2">
+          <figure class="clinical-figure contain" style="margin:0;">
+            <img src="assets/images/injection-sites.jpg" alt="איור אתרי הזרקה בילדים: Vastus Lateralis בתינוק, Deltoid ו-Triceps בילד" loading="lazy" />
+            <figcaption>
+              <strong>מפת אתרי ההזרקה המומלצים (סעיף 7.2):</strong>
+              <div class="legend-pills">
+                <span class="badge badge-teal"><span class="legend-dot" style="background:#0d6473;"></span>IM &lt;3 שנים: Vastus Lateralis (ירך)</span>
+                <span class="badge badge-teal"><span class="legend-dot" style="background:#1c8a99;"></span>IM ≥3 שנים: Deltoid (זרוע)</span>
+                <span class="badge badge-danger"><span class="legend-dot" style="background:#c95632;"></span>SC: Triceps עליון-חיצוני</span>
+              </div>
+            </figcaption>
+          </figure>
+          <figure class="clinical-figure contain" style="margin:0;">
+            <img src="assets/images/cold-chain-fridge.jpg" alt="מקרר חיסונים ייעודי בשרשרת הקור: מדפים אמצעיים מלאים, דלת ריקה ומרווח מהדופן האחורית" loading="lazy" />
+            <figcaption>
+              <strong>אחסון תקין בשרשרת הקור (סעיף 5.1):</strong>
+              <div class="legend-pills">
+                <span class="badge badge-safe">✓ מדפים אמצעיים (2°C–8°C)</span>
+                <span class="badge badge-danger">✗ דלת המקרר ריקה</span>
+                <span class="badge badge-danger">✗ מרווח מהדופן האחורית</span>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="card-grid-2" style="margin-top:14px;">
           <div class="callout callout-info" style="margin:0;">
             <strong>אחסון ושרשרת קור (סעיף 5)</strong>
             <ul class="clean-list">
@@ -721,6 +755,13 @@
           <div class="algo-step"><div class="algo-num">7</div><div><strong>פינוי ודיווח חובה:</strong> פינוי כל מקרה לביה״ח <strong>בשכיבה</strong> (בגלל סכנת תגובה בי-פאזית, גם אם יש שיפור!) בצירוף <strong>נספח 2</strong> + דיווח ללשכת הבריאות (AEFI).</div></div>
         </div>
 
+        <figure class="clinical-figure contain">
+          <img src="assets/images/anaphylaxis-kit.svg" alt="ערכת חירום לטיפול באנפילקסיס: 2 אמפולות אדרנלין צלולות, 2 מזרקים ומחטים, מסיכת חמצן ומוניטור" loading="lazy" />
+          <figcaption>
+            <strong>ערכת חירום מוכנה לטיפול מיידי באנפילקסיס (סעיף 4.1):</strong> 2 אמפולות אדרנלין 1:1000 צלולות ובתוקף + 2 מזרקים 1–2 מ״ל ומחטים מותאמות לגיל + מסיכת חמצן ומוניטור (אם זמינים).
+          </figcaption>
+        </figure>
+
         <div class="callout callout-danger">
           <strong>ערכת אנפילקסיס חובה בכל מוסד מחסן (סעיף 4.1):</strong>
           2 אמפולות אדרנלין בריכוז 1 מ״ג/מ״ל בתוקף (לוודא שהתמיסה <strong>צלולה ולא כהה</strong>) + 2 מזרקים בנפח 1.0 או 2.0 מ״ל ומחטים מתאימות לגיל המחוסנים.
@@ -830,7 +871,7 @@
     return `
       <div class="tool-panel" data-tool="ig">
         <h4>איתור מהיר: רווח זמן מאימונוגלובולינים ומוצרי דם ל-MMR / Var (עיתוי 5)</h4>
-        <input type="search" id="${prefix}-ig-search" class="search-input ig-search-inp" placeholder="חפש תכשיר (למשל: קוואסקי, Packed, HBIG, Palivizumab, טסיות)..." />
+        <input type="search" id="${prefix}-ig-search" class="search-input ig-search-inp" placeholder="חפש תכשיר (קוואסקי, Packed, HBIG, טסיות)..." />
         <div class="table-wrap" style="margin-top:6px;">
           <table class="clinical-table" style="min-width:520px;">
             <thead>
@@ -1103,7 +1144,13 @@
       </div>
 
       <div style="margin-bottom:18px;">
-        <strong style="display:block; margin-bottom:8px;">שלב 2 — ${c.siteQuestion}</strong>
+        <div class="game-visual-banner contain">
+          <img src="assets/images/injection-sites.jpg" alt="מפת אתרי הזרקה בילדים" />
+          <div>
+            <strong style="display:block; margin-bottom:4px;">שלב 2 — ${c.siteQuestion}</strong>
+            <span style="font-size:0.84rem; color:var(--text-secondary);">היעזרו באיור האנטומי לבחירת השריר/דרך המתן המדויקת בהתאם לגיל הילד ולסוג התרכיב.</span>
+          </div>
+        </div>
         <div class="choice-grid">
           ${c.siteOptions.map(opt => {
             let cls = 'choice-btn';
@@ -1383,9 +1430,12 @@
 
       const st = steps[anaState.codeIdx];
       stage.innerHTML = `${modeBar}
-        <div class="callout callout-danger" style="margin-top:0;">
-          <strong>שלב ${st.step} מתוך ${steps.length} בסימולציית החירום:</strong>
-          ${st.situation}
+        <div class="game-visual-banner contain" style="background:var(--status-danger-soft); border-color:var(--status-danger-border);">
+          <img src="assets/images/anaphylaxis-kit.svg" alt="ערכת חירום לאנפילקסיס" />
+          <div>
+            <strong style="display:block; color:var(--status-danger); margin-bottom:4px;">שלב ${st.step} מתוך ${steps.length} בסימולציית החירום:</strong>
+            <p style="font-size:0.93rem; color:var(--text-primary);">${st.situation}</p>
+          </div>
         </div>
         <strong style="display:block; margin-bottom:8px;">${st.question}</strong>
         <div class="choice-grid" style="grid-template-columns:1fr;">
@@ -1618,9 +1668,12 @@
       const flagged = sortState.fridgeFlagged;
 
       stage.innerHTML = `${modeBar}
-        <div class="callout callout-info" style="margin-top:0;">
-          <strong>משימת ביקורת איכות בטיפת חלב:</strong>
-          לפניכם 8 ממצאים ממקרר החיסונים ועמדת ההזרקה. <strong>סמנו בדיוק את ${totalErrors} הליקויים החורגים מתדריך משרד הבריאות</strong> (ולא את התחנות התקינות), ואז לחצו על "הגש דו״ח ביקורת".
+        <div class="game-visual-banner contain" style="background:var(--brand-primary-soft); border-color:var(--brand-primary-border);">
+          <img src="assets/images/cold-chain-fridge.jpg" alt="מקרר חיסונים ייעודי" />
+          <div>
+            <strong style="display:block; color:var(--brand-primary); margin-bottom:4px;">משימת ביקורת איכות בטיפת חלב:</strong>
+            <p style="font-size:0.9rem; color:var(--text-primary);">לפניכם 8 ממצאים ממקרר החיסונים ועמדת ההזרקה. <strong>סמנו בדיוק את ${totalErrors} הליקויים החורגים מתדריך משרד הבריאות</strong> (ולא את התחנות התקינות), ואז לחצו על "הגש דו״ח ביקורת".</p>
+          </div>
         </div>
 
         <div class="fridge-grid">

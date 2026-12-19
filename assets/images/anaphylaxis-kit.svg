@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="איור ערכת חירום לטיפול באנפילקסיס">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7fafc"/>
+      <stop offset="100%" stop-color="#e8f1f5"/>
+    </linearGradient>
+    <linearGradient id="tray" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#edf3f6"/>
+    </linearGradient>
+    <linearGradient id="amp" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d8f1f6"/>
+      <stop offset="50%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#b9e2eb"/>
+    </linearGradient>
+    <filter id="sh" x="-8%" y="-8%" width="116%" height="118%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#122631" flood-opacity="0.09"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="520" rx="24" fill="url(#bg)"/>
+
+  <!-- Medical Emergency Tray -->
+  <rect x="64" y="54" width="672" height="412" rx="26" fill="url(#tray)" stroke="#c5d7e0" stroke-width="3" filter="url(#sh)"/>
+  <rect x="84" y="74" width="632" height="372" rx="18" fill="none" stroke="#dce7ed" stroke-width="2" stroke-dasharray="8 6"/>
+
+  <!-- Emergency Cross Emblem -->
+  <g transform="translate(612, 98)">
+    <rect width="74" height="74" rx="18" fill="#fdebed" stroke="#f2bcc1" stroke-width="2"/>
+    <rect x="30" y="16" width="14" height="42" rx="4" fill="#c95632"/>
+    <rect x="16" y="30" width="42" height="14" rx="4" fill="#c95632"/>
+  </g>
+
+  <!-- Two Clear Epinephrine 1:1000 Ampoules -->
+  <g transform="translate(132, 118)">
+    <rect x="0" y="0" width="176" height="196" rx="16" fill="#f5fafb" stroke="#cde2e8" stroke-width="2"/>
+    <!-- Ampoule 1 -->
+    <g transform="translate(36, 22)">
+      <path d="M18 0 L26 0 L30 22 L24 38 L24 44 C34 48 40 56 40 68 L40 138 C40 144 35 148 29 148 L15 148 C9 148 4 144 4 138 L4 68 C4 56 10 48 20 44 L20 38 L14 22 Z" fill="url(#amp)" stroke="#0d6473" stroke-width="2.5"/>
+      <rect x="15" y="37" width="14" height="5" rx="2" fill="#c95632"/>
+      <path d="M7 88 L37 88 L37 137 C37 141 33 144 29 144 L15 144 C11 144 7 141 7 137 Z" fill="#8fd2df" opacity="0.55"/>
+      <rect x="10" y="70" width="24" height="40" rx="4" fill="#ffffff" stroke="#0d6473" stroke-width="1.5"/>
+      <line x1="15" y1="82" x2="29" y2="82" stroke="#c95632" stroke-width="3" stroke-linecap="round"/>
+      <line x1="15" y1="92" x2="29" y2="92" stroke="#0d6473" stroke-width="2" stroke-linecap="round"/>
+      <line x1="15" y1="100" x2="25" y2="100" stroke="#607885" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <!-- Ampoule 2 -->
+    <g transform="translate(98, 22)">
+      <path d="M18 0 L26 0 L30 22 L24 38 L24 44 C34 48 40 56 40 68 L40 138 C40 144 35 148 29 148 L15 148 C9 148 4 144 4 138 L4 68 C4 56 10 48 20 44 L20 38 L14 22 Z" fill="url(#amp)" stroke="#0d6473" stroke-width="2.5"/>
+      <rect x="15" y="37" width="14" height="5" rx="2" fill="#c95632"/>
+      <path d="M7 88 L37 88 L37 137 C37 141 33 144 29 144 L15 144 C11 144 7 141 7 137 Z" fill="#8fd2df" opacity="0.55"/>
+      <rect x="10" y="70" width="24" height="40" rx="4" fill="#ffffff" stroke="#0d6473" stroke-width="1.5"/>
+      <line x1="15" y1="82" x2="29" y2="82" stroke="#c95632" stroke-width="3" stroke-linecap="round"/>
+      <line x1="15" y1="92" x2="29" y2="92" stroke="#0d6473" stroke-width="2" stroke-linecap="round"/>
+      <line x1="15" y1="100" x2="25" y2="100" stroke="#607885" stroke-width="2" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- Two Sterile 1-2mL Syringes with Needles -->
+  <g transform="translate(336, 118)">
+    <rect x="0" y="0" width="250" height="196" rx="16" fill="#f5fafb" stroke="#cde2e8" stroke-width="2"/>
+    <!-- Syringe 1 -->
+    <g transform="translate(24, 44)">
+      <line x1="196" y1="18" x2="226" y2="18" stroke="#607885" stroke-width="2.5" stroke-linecap="round"/>
+      <rect x="182" y="12" width="14" height="12" rx="2" fill="#0d6473"/>
+      <rect x="64" y="4" width="118" height="28" rx="6" fill="#ffffff" stroke="#0d6473" stroke-width="2.5"/>
+      <rect x="68" y="8" width="52" height="20" rx="3" fill="#b6dce3" opacity="0.7"/>
+      <line x1="88" y1="4" x2="88" y2="13" stroke="#0d6473" stroke-width="1.8"/>
+      <line x1="108" y1="4" x2="108" y2="15" stroke="#0d6473" stroke-width="1.8"/>
+      <line x1="128" y1="4" x2="128" y2="13" stroke="#0d6473" stroke-width="1.8"/>
+      <line x1="148" y1="4" x2="148" y2="15" stroke="#0d6473" stroke-width="1.8"/>
+      <line x1="168" y1="4" x2="168" y2="13" stroke="#0d6473" stroke-width="1.8"/>
+      <rect x="20" y="13" width="44" height="10" rx="2" fill="#9fb9c4"/>
+      <rect x="12" y="4" width="10" height="28" rx="4" fill="#0d6473"/>
+    </g>
+    <!-- Syringe 2 -->
+    <g transform="translate(24, 114)">
+      <line x1="196" y1="18" x2="226" y2="18" stroke="#607885" stroke-width="2.5" stroke-linecap="round"/>
+      <rect x="182" y="12" width="14" height="12" rx="2" fill="#c95632"/>
+      <rect x="64" y="4" width="118" height="28" rx="6" fill="#ffffff" stroke="#0d6473" stroke-width="2.5"/>
+      <rect x="68" y="8" width="38" height="20" rx="3" fill="#fcece7"/>
+      <line x1="88" y1="4" x2="88" y2="13" stroke="#0d6473" stroke-width="1.8"/>
+      <line x1="108" y1="4" x2="108" y2="15" stroke="#0d6473" stroke-width="1.8"/>
+      <line x1="128" y1="4" x2="128" y2="13" stroke="#0d6473" stroke-width="1.8"/>
+      <line x1="148" y1="4" x2="148" y2="15" stroke="#0d6473" stroke-width="1.8"/>
+      <line x1="168" y1="4" x2="168" y2="13" stroke="#0d6473" stroke-width="1.8"/>
+      <rect x="20" y="13" width="44" height="10" rx="2" fill="#9fb9c4"/>
+      <rect x="12" y="4" width="10" height="28" rx="4" fill="#0d6473"/>
+    </g>
+  </g>
+
+  <!-- Oxygen Mask & Vitals Monitor Strip (Bottom Row) -->
+  <g transform="translate(132, 336)">
+    <!-- O2 Mask Icon -->
+    <rect x="0" y="0" width="230" height="86" rx="16" fill="#eef7f4" stroke="#b2dfc9" stroke-width="2"/>
+    <g transform="translate(30, 14)">
+      <path d="M30 4 C52 4 64 24 60 44 C56 58 10 58 6 44 C2 24 14 4 30 4 Z" fill="#d3f0e5" stroke="#187954" stroke-width="2.5"/>
+      <circle cx="32" cy="34" r="9" fill="#ffffff" stroke="#187954" stroke-width="2"/>
+      <path d="M62 32 C84 32 94 46 116 46 L160 46" fill="none" stroke="#187954" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="164" cy="46" r="6" fill="#187954"/>
+    </g>
+
+    <!-- Pulse / SpO2 Monitor -->
+    <rect x="254" y="0" width="300" height="86" rx="16" fill="#122631" stroke="#0d6473" stroke-width="2.5"/>
+    <path d="M276 48 L314 48 L328 24 L344 68 L360 18 L376 56 L390 48 L434 48 L448 30 L462 62 L476 48 L532 48" fill="none" stroke="#3ed6a5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="532" cy="48" r="5" fill="#3ed6a5"/>
+  </g>
+</svg>
