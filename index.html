@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>לומדים חיסונים בסיעוד | אתר לימוד ומשחקים לסטודנטים לסיעוד</title>
+  <meta name="description" content="אתר לימוד אינטראקטיבי ומשחקים קליניים לסטודנטים לסיעוד בנושא חיסונים בילדים על פי תדריך החיסונים של האגף לאפידמיולוגיה, משרד הבריאות (כולל לוח ספטמבר 2026 ועדכון 2025)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d6473'/%3E%3Cpath d='M16 5L7 8.5v7c0 6 4.1 11.4 9 13 4.9-1.6 9-7 9-13v-7L16 5z' fill='none' stroke='%23fff' stroke-width='2.2'/%3E%3Cpath d='M12 16h8M16 12v8' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L4 5v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V5l-8-3z"></path>
+            <path d="M9 12h6"></path>
+            <path d="M12 9v6"></path>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-title">לומדים חיסונים בסיעוד</span>
+          <span class="brand-subtitle">קורס סיעוד הילד • ע״פ תדריך משרד הבריאות</span>
+        </div>
+      </div>
+
+      <nav class="primary-nav" aria-label="ניווט ראשי">
+        <button id="nav-home" class="nav-btn active" data-view="home">ראשי</button>
+        <button id="nav-study" class="nav-btn" data-view="study">מרכז הלימוד (6 יחידות)</button>
+        <button id="nav-games" class="nav-btn" data-view="games">מתחם המשחקים (5)</button>
+        <button id="nav-tools" class="nav-btn" data-view="tools">כלים קליניים</button>
+      </nav>
+
+      <div class="student-hud" aria-label="התקדמות סטודנט">
+        <div class="hud-pill" title="נקודות למידה">
+          <span>ניקוד:</span>
+          <strong id="hud-xp">0</strong>
+        </div>
+        <div class="hud-pill streak" title="רצף תשובות נכונות">
+          <span>רצף:</span>
+          <strong id="hud-streak">0</strong>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- ==================== VIEW 1: HOME ==================== -->
+    <section id="view-home" class="app-view active" aria-labelledby="home-title">
+      <div class="hero-panel">
+        <div>
+          <span class="hero-eyebrow">האגף לאפידמיולוגיה, משרד הבריאות • עדכון לוח ספטמבר 2026</span>
+          <h1 id="home-title">למידה פעילה ותרגול קליני של תדריך החיסונים בילדים</h1>
+          <p class="hero-desc">
+            סביבת למידה מותאמת לסטודנטים לסיעוד: כל פרקי תדריך החיסונים המצורפים לקורס — כולל לוח ספטמבר 2026, חיסון RSV סביל, פיצול שנתוני 2024/2025, עדכון Bexsero (ינואר 2025), השלמות, מצבים מיוחדים וניהול אנפילקסיס — משולבים ב-5 משחקי סימולציה ובמחשבונים קליניים.
+          </p>
+          <div class="hero-actions">
+            <button id="hero-start-games" class="btn btn-primary" data-jump-view="games">כניסה למתחם המשחקים</button>
+            <button id="hero-start-study" class="btn btn-secondary" data-jump-view="study">לימוד לפי 6 יחידות התדריך</button>
+            <button id="hero-open-tools" class="btn btn-secondary" data-jump-view="tools">מחשבונים קליניים</button>
+          </div>
+        </div>
+
+        <aside class="hero-metrics" aria-label="סיכום התקדמות">
+          <div class="metric-row">
+            <span class="metric-label">דרגת מומחיות נוכחית</span>
+            <span id="home-rank" class="metric-value">סטודנט/ית מתחיל/ה</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">יחידות לימוד שסומנו כנלמדו</span>
+            <span id="home-modules-done" class="metric-value">0 / 6</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">משימות קליניות שנפתרו נכון</span>
+            <span id="home-correct-count" class="metric-value">0</span>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:0.82rem; color:var(--text-muted);">
+              <span>התקדמות כללית בקורס</span>
+              <span id="home-progress-pct">0%</span>
+            </div>
+            <div class="progress-track">
+              <div id="home-progress-fill" class="progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <h2>5 משחקי סימולציה ותרגול קליני</h2>
+          <p>תרגול קבלת החלטות סיעודיות מבוססות-ראיות עם משוב מיידי והפניה מדויקת לתדריך</p>
+        </div>
+      </div>
+      <div id="home-games-grid" class="card-grid-3"></div>
+
+      <div class="section-head">
+        <div>
+          <h2>6 יחידות הלימוד — כל חומר הקורס במקום אחד</h2>
+          <p>סיכום מסודר, אינטראקטיבי ומדויק של כל 7 מסמכי משרד הבריאות המצורפים</p>
+        </div>
+      </div>
+      <div id="home-modules-grid" class="card-grid-3"></div>
+
+      <div class="section-head">
+        <div>
+          <h2>אותות הצטיינות קלינית</h2>
+          <p>צברו אותות על ידי השלמת יחידות הלימוד ופתרון תרחישים במשחקים</p>
+        </div>
+        <button id="reset-progress-btn" class="btn btn-secondary btn-sm">איפוס התקדמות</button>
+      </div>
+      <div id="badges-container" class="badges-grid"></div>
+    </section>
+
+    <!-- ==================== VIEW 2: STUDY HUB ==================== -->
+    <section id="view-study" class="app-view" aria-label="מרכז הלימוד">
+      <div class="study-layout">
+        <aside class="study-sidebar" aria-label="תפריט יחידות לימוד">
+          <div class="sidebar-heading">יחידות תדריך החיסונים</div>
+          <div id="study-sidebar-list"></div>
+        </aside>
+        <article id="study-article" class="study-content"></article>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: GAMES ARENA ==================== -->
+    <section id="view-games" class="app-view" aria-label="מתחם המשחקים">
+      <div class="section-head">
+        <div>
+          <h2>מתחם המשחקים הקליניים</h2>
+          <p>בחרו משחק לתרגול — כל תשובה מלווה בנימוק סיעודי מתוך תדריך משרד הבריאות</p>
+        </div>
+      </div>
+      <div id="games-selector" class="games-selector-grid"></div>
+      <div id="game-stage" class="game-stage"></div>
+    </section>
+
+    <!-- ==================== VIEW 4: CLINICAL TOOLS ==================== -->
+    <section id="view-tools" class="app-view" aria-label="כלים ומחשבונים קליניים">
+      <div class="section-head">
+        <div>
+          <h2>ארגז כלים ומחשבונים קליניים למשמרת</h2>
+          <p>ארבעה עזרים אינטראקטיביים לקבלת החלטות מהירה ובטוחה על בסיס ההנחיות</p>
+        </div>
+      </div>
+      <div id="tools-container" class="card-grid-2"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>לומדים חיסונים בסיעוד</strong> • חומר לימודי לסטודנטים לסיעוד (אין לראות באתר תחליף לשיקול דעת רפואי או לעדכון שוטף באתר משרד הבריאות).
+      </div>
+      <div>
+        מבוסס על תדריך החיסונים של האגף לאפידמיולוגיה, משרד הבריאות (לוח ספטמבר 2026, עדכון ינואר 2025).
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
