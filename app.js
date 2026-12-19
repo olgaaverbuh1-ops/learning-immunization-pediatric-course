@@ -226,20 +226,34 @@
     }).join('');
 
     gamesGrid.querySelectorAll('[data-open-game]').forEach(el => {
-      el.addEventListener('click', () => {
+      const openGame = () => {
         if (el.dataset.openGame === 'escape') {
           switchView('escape');
           return;
         }
         currentGame = el.dataset.openGame;
         switchView('games');
+      };
+      el.addEventListener('click', openGame);
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openGame();
+        }
       });
     });
 
     modsGrid.querySelectorAll('[data-open-module]').forEach(el => {
-      el.addEventListener('click', () => {
+      const openMod = () => {
         currentModule = el.dataset.openModule;
         switchView('study');
+      };
+      el.addEventListener('click', openMod);
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openMod();
+        }
       });
     });
   }

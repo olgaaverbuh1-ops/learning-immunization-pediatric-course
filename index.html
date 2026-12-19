@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main-content">דלג לתוכן הראשי</a>
   <header class="site-header">
     <div class="header-inner">
       <div class="brand-lockup">
@@ -50,7 +51,7 @@
     </div>
   </header>
 
-  <main class="main-container">
+  <main id="main-content" class="main-container" tabindex="-1">
     <!-- ==================== VIEW 1: HOME ==================== -->
     <section id="view-home" class="app-view active" aria-labelledby="home-title">
       <div class="hero-panel">
@@ -210,6 +211,8 @@
         <strong>לומדים חיסונים בסיעוד</strong> • חומר לימודי לסטודנטים לסיעוד (אין לראות באתר תחליף לשיקול דעת רפואי או לעדכון שוטף באתר משרד הבריאות).
       </div>
       <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+        <button type="button" class="footer-link-btn" data-open-a11y-statement>הצהרת נגישות (ת״י 5568)</button>
+        <span>•</span>
         <a href="https://docs.google.com/forms/d/e/1FAIpQLScYC6utSMx2M1ObPjotmDmoUAgoFjvx1BSxKSsaHYvM418VqQ/viewform" target="_blank" rel="noopener noreferrer" style="font-weight:600;">משוב על האתר (אופציונלי) ↗</a>
         <span>• מבוסס על תדריך החיסונים, משרד הבריאות (לוח ספטמבר 2026).</span>
       </div>
@@ -219,5 +222,6 @@
   <script src="data.js"></script>
   <script src="escape-room.js"></script>
   <script src="app.js"></script>
+  <script src="accessibility.js"></script>
 </body>
 </html>
