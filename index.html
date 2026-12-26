@@ -72,6 +72,61 @@
   <main id="main-content" class="main-container" tabindex="-1">
     <!-- ==================== VIEW 1: HOME ==================== -->
     <section id="view-home" class="app-view active" aria-labelledby="home-title">
+      <section id="intro-video-section" class="intro-video-section" aria-labelledby="intro-video-title">
+        <div id="intro-video-card" class="intro-video-card">
+          <div class="intro-video-top">
+            <div class="intro-video-heading">
+              <span class="intro-video-eyebrow">הדרכה קצרה לסטודנטים</span>
+              <h2 id="intro-video-title">חדש באתר? צפו בסרטון ההיכרות (60 שניות)</h2>
+              <p>סקירה מהירה של 6 יחידות הלימוד, משחקי הסימולציה, חדר הבריחה והכלים הקליניים.</p>
+            </div>
+            <button
+              id="intro-video-hide-btn"
+              type="button"
+              class="intro-video-hide-btn"
+              aria-label="הסתרת סרטון ההיכרות"
+              aria-expanded="true"
+              aria-controls="intro-video-body"
+              title="הסתר את סרטון ההיכרות"
+            >
+              <span aria-hidden="true">✕</span>
+              <span>הסתר סרטון</span>
+            </button>
+          </div>
+          <div id="intro-video-body" class="intro-video-body">
+            <div class="video-container">
+              <video
+                id="intro-video-player"
+                controls
+                preload="metadata"
+                playsinline
+                aria-label="סרטון היכרות קצר עם אתר הלמידה לומדים חיסונים בסיעוד"
+              >
+                <source src="public/intro-video.mp4" type="video/mp4" />
+                <source src="intro-video.mp4" type="video/mp4" />
+                <source src="assets/intro-video.mp4" type="video/mp4" />
+                הדפדפן שלך אינו תומך בתגית וידאו.
+              </video>
+            </div>
+          </div>
+        </div>
+
+        <div id="intro-video-collapsed-bar" class="intro-video-collapsed-bar" hidden>
+          <span class="intro-video-collapsed-label">סרטון ההיכרות מוסתר</span>
+          <button
+            id="intro-video-show-btn"
+            type="button"
+            class="intro-video-show-btn"
+            aria-label="פתיחת סרטון ההיכרות לצפייה חוזרת"
+            aria-expanded="false"
+            aria-controls="intro-video-card"
+          >
+            <span aria-hidden="true">▶</span>
+            <span>צפה שוב בסרטון ההיכרות</span>
+          </button>
+        </div>
+      </section>
+
       <div class="hero-panel">
         <div>
           <span class="hero-eyebrow">האגף לאפידמיולוגיה, משרד הבריאות • עדכון לוח ספטמבר 2026</span>
@@ -117,26 +172,6 @@
           </aside>
         </div>
       </div>
-
-      <section class="intro-video-section" aria-labelledby="intro-video-title">
-        <div class="intro-video-header">
-          <div>
-            <h2 id="intro-video-title">סרטון היכרות קצר עם האתר</h2>
-            <p>צפו בהסבר קצר להכרת כל האפשרויות באתר — מרכז הלימוד, המשחקים, חדר הבריחה והכלים הקליניים</p>
-          </div>
-        </div>
-        <div class="video-container">
-          <video
-            src="intro-video.mp4"
-            controls
-            preload="metadata"
-            playsinline
-            aria-label="סרטון היכרות קצר עם אתר הלמידה לומדים חיסונים בסיעוד"
-          >
-            הדפדפן שלך אינו תומך בתגית וידאו.
-          </video>
-        </div>
-      </section>
 
       <div class="section-head">
         <div>

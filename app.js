@@ -1791,6 +1791,54 @@
   }
 
   // ==========================================================================
+  // Intro Video — Collapsible Card with localStorage Persistence
+  // ==========================================================================
+  function initIntroVideo() {
+    const STORAGE_KEY = 'pedi_vax_intro_video_hidden_v1';
+    const section = document.getElementById('intro-video-section');
+    const collapsedBar = document.getElementById('intro-video-collapsed-bar');
+    const hideBtn = document.getElementById('intro-video-hide-btn');
+    const showBtn = document.getElementById('intro-video-show-btn');
+    const video = document.getElementById('intro-video-player');
+    if (!section || !collapsedBar || !hideBtn || !showBtn) return;
+
+    function applyState(isHidden, moveFocus) {
+      section.classList.toggle('is-collapsed', isHidden);
+      collapsedBar.hidden = !isHidden;
+      hideBtn.setAttribute('aria-expanded', String(!isHidden));
+      showBtn.setAttribute('aria-expanded', String(!isHidden));
+      if (isHidden && video && !video.paused) {
+        video.pause();
+      }
+      if (moveFocus) {
+        (isHidden ? showBtn : hideBtn).focus();
+      }
+    }
+
+    let initiallyHidden = false;
+    try {
+      initiallyHidden = localStorage.getItem(STORAGE_KEY) === '1';
+    } catch (_) {
+      initiallyHidden = false;
+    }
+    applyState(initiallyHidden, false);
+
+    hideBtn.addEventListener('click', () => {
+      try {
+        localStorage.setItem(STORAGE_KEY, '1');
+      } catch (_) {}
+      applyState(true, true);
+    });
+
+    showBtn.addEventListener('click', () => {
+      try {
+        localStorage.setItem(STORAGE_KEY, '0');
+      } catch (_) {}
+      applyState(false, true);
+    });
+  }
+
+  // ==========================================================================
   // Boot
   // ==========================================================================
   function init() {
@@ -1808,6 +1856,7 @@
       }
     });
 
+    initIntroVideo();
     renderHome();
   }
 
